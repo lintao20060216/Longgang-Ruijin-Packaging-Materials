@@ -492,3 +492,20 @@ footer { padding: 5rem max(20px, calc((100vw - var(--max)) / 2)) 2rem; backgroun
   *, *::before, *::after { transition-duration: .01ms !important; }
   .geo-route, .globe-route, .route-pulse, .city-halo, .factory-pulse, .globe-marker-halo { animation: none !important; }
 }
+
+/* Ruijin branding and interactive product and document previews */
+.brand { white-space: normal; letter-spacing: .02em; line-height: 1.25; }
+.nav-wrap > .brand { max-width: 300px; }
+.hero h1 { font-size: clamp(2.55rem, 5.2vw, 5.2rem); }
+.ruijin-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ruijin-product-grid .product-image { overflow: hidden; background: #fff; }
+.ruijin-product-grid .product-image img { width: 100%; height: 100%; object-fit: contain; transition: transform .25s ease; }
+.ruijin-product-grid .product-card:hover img, .ruijin-product-grid .product-card:focus-within img { transform: scale(1.06); }
+.range-row:not(.range-head) { background: #fff; }
+.demo-section video { display: block; width: min(100%, 760px); border-radius: 16px; background: #071520; }
+.ruijin-document-preview { display: block; overflow: hidden; border: 1px solid #dbe3e8; border-radius: 10px; background: #fff; }
+.ruijin-document-preview img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: contain; transition: transform .25s ease; }
+.ruijin-document-preview:hover img, .ruijin-document-preview:focus-visible img { transform: scale(1.05); }
+@media (max-width: 1050px) { .nav-wrap > .brand { max-width: 220px; } .ruijin-product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 560px) { .ruijin-product-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ruijin-product-grid img, .ruijin-document-preview img { transition: none !important; transform: none !important; } }
