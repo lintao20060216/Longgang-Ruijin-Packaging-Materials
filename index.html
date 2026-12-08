@@ -69,30 +69,41 @@
         </div>
       </div>
 
-      <div class="network-stage globe-mode-active" aria-label="Interactive world globe and map showing the Longgang Ruijin factory and enterprise partner locations">
+      <div class="network-stage map-mode-active" aria-label="Interactive world globe and map showing the Longgang Ruijin factory and enterprise partner locations">
         <div class="map-toolbar" aria-label="Map view">
           <div><span>Geographic network</span><strong>Global enterprise relationships</strong></div>
           <div class="map-view-buttons">
-            <button type="button" data-map-mode="globe" aria-pressed="true">Globe</button>
-            <button type="button" data-map-mode="map" aria-pressed="false">Map</button>
+            <button type="button" data-map-mode="globe" aria-pressed="false">Globe</button>
+            <button type="button" data-map-mode="map" aria-pressed="true">Map</button>
           </div>
         </div>
 
         <div class="map-layout">
           <div class="map-canvas">
-            <svg id="globe-map" class="globe-map" viewBox="0 0 800 600" role="img" aria-labelledby="globe-title globe-description">
+            <svg id="globe-map" class="globe-map" viewBox="0 0 800 600" role="img" aria-labelledby="globe-title globe-description" hidden>
               <title id="globe-title">Interactive Longgang Ruijin market globe</title>
-              <desc id="globe-description">A draggable globe showing pulsing relationship routes from Longgang, China to the United Arab Emirates.</desc>
+              <desc id="globe-description">A draggable globe showing pulsing relationship routes from Longgang, China to the United Arab Emirates, United Kingdom, Canada, Argentina, South Africa, Indonesia.</desc>
             </svg>
 
-            <svg id="enterprise-map" class="enterprise-map" viewBox="0 0 1200 600" role="img" aria-labelledby="map-title map-description" hidden>
+            <svg id="enterprise-map" class="enterprise-map" viewBox="0 0 1200 600" role="img" aria-labelledby="map-title map-description">
               <title id="map-title">Longgang Ruijin market map</title>
-              <desc id="map-description">A world map showing the connection from Longgang, China to the United Arab Emirates.</desc>
+              <desc id="map-description">A world map showing the connection from Longgang, China to the United Arab Emirates, United Kingdom, Canada, Argentina, South Africa, Indonesia.</desc>
               <image href="./world-map.svg?v=1" x="0" y="0" width="1200" height="600"></image>
               <g class="geo-routes" aria-hidden="true">
                 <path class="geo-route geo-route-signed" d="M1001.83 208.07 Q892 144 783.76 216.53"></path>
+                <path class="geo-route geo-route-current" d="M1001.83 208.07 Q420 55 599.57 128.30"></path>
+                <path class="geo-route geo-route-current" d="M1001.83 208.07 Q540 18 347.67 148.60"></path>
+                <path class="geo-route geo-route-current" d="M1001.83 208.07 Q670 495 405.40 415.33"></path>
+                <path class="geo-route geo-route-current" d="M1001.83 208.07 Q895 426 693.97 385.83"></path>
+                <path class="geo-route geo-route-current" d="M1001.83 208.07 Q990 272 956.17 320.67"></path>
               </g>
               <g aria-hidden="true">
+                <circle class="city-point" cx="599.57" cy="128.30" r="3.2"></circle><text x="591.57" y="119.30000000000001" text-anchor="end" fill="#e2f8ff" font-size="14" font-weight="700">UK</text>
+                <circle class="city-point" cx="347.67" cy="148.60" r="3.2"></circle><text x="339.67" y="139.6" text-anchor="end" fill="#e2f8ff" font-size="14" font-weight="700">Canada</text>
+                <circle class="city-point" cx="405.40" cy="415.33" r="3.2"></circle><text x="397.4" y="406.33" text-anchor="end" fill="#e2f8ff" font-size="14" font-weight="700">Argentina</text>
+                <circle class="city-point" cx="693.97" cy="385.83" r="3.2"></circle><text x="685.97" y="376.83" text-anchor="end" fill="#e2f8ff" font-size="14" font-weight="700">South Africa</text>
+                <circle class="city-point" cx="956.17" cy="320.67" r="3.2"></circle><text x="948.17" y="311.67" text-anchor="end" fill="#e2f8ff" font-size="14" font-weight="700">Indonesia</text>
+
                 <circle class="city-halo" cx="783.76" cy="216.53" r="7"></circle><circle class="city-point" cx="783.76" cy="216.53" r="3.2"></circle>
                 <text x="775" y="204" text-anchor="end" fill="#e2f8ff" font-size="14" font-weight="700">UAE</text>
                 <circle class="factory-pulse" cx="1001.83" cy="208.07" r="9"></circle><circle class="factory-point" cx="1001.83" cy="208.07" r="3.2"></circle>
@@ -107,14 +118,21 @@
             </div>
           </div>
 
-          <aside class="location-panel" aria-label="Markets served">
-            <p class="location-panel-title">Markets served</p>
+          <aside class="location-panel" aria-label="Market network">
+            <p class="location-panel-title">Market network</p>
             <div class="location-row location-factory"><span>01</span><div><small>Manufacturing hub</small><strong>Longgang, China</strong></div></div>
-            <div class="location-row"><span>02</span><div><small>Export market</small><strong>United Arab Emirates</strong></div></div>
+            <div class="location-row"><span>02</span><div><small>Confirmed export market</small><strong>United Arab Emirates</strong></div></div>
+            <div class="location-row"><span>03</span><div><small>Market development</small><ul>
+            <li>United Kingdom</li>
+            <li>Canada</li>
+            <li>Argentina</li>
+            <li>South Africa</li>
+            <li>Indonesia</li>
+            </ul></div></div>
           </aside>
         </div>
         <div class="map-caption">
-          <span>Market locations · The line indicates a market connection</span>
+          <span>Blue: confirmed export market · Green: market development</span>
           <span>Boundary data: Natural Earth 1:110m</span>
         </div>
       </div>
@@ -380,7 +398,7 @@
     </div>
     <div class="footer-bottom"><span>© <span id="year"></span> Longgang Ruijin Packaging Materials Co., Ltd.</span><span></span></div>
   </footer>
-  <script src="./globe-map.js?v=3"></script>
+  <script src="./globe-map.js?v=4"></script>
   <script src="./script.js?v=6"></script>
 </body>
 </html>
